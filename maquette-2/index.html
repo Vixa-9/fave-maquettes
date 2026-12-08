@@ -591,6 +591,18 @@ q("#finder").onsubmit = e => {
   st.max = Math.min(80000, +q("#fBudget").value);
   syncCat(); location.hash = "catalogue";
 };
+/* Réinitialise les filtres quand on quitte le catalogue (cohérence) */
+(function(){
+  let onCat = (location.hash.slice(1).split("/")[0] === "catalogue");
+  window.addEventListener("hashchange", () => {
+    const nowCat = (location.hash.slice(1).split("/")[0] === "catalogue");
+    if (onCat && !nowCat){
+      Object.assign(st, { box: "", fuel: "", yearMin: 0, kmMax: 130000, max: 80000, sort: "pa" });
+      st.brands.clear(); syncCat();
+    }
+    onCat = nowCat;
+  });
+})();
 qa("[data-quick]").forEach(b => b.onclick = () => {
   const k = b.dataset.quick;
   Object.assign(st, { box: "", fuel: "", yearMin: 0, kmMax: 130000, max: 80000 }); st.brands.clear();
