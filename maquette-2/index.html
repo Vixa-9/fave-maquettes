@@ -308,7 +308,7 @@ h1,h2,h3{font-family:var(--head);letter-spacing:-.02em;line-height:1.1}
         <div class="quick">
           <button class="chip" data-quick="auto">Automatique</button>
           <button class="chip" data-quick="petit">Moins de 10 000 €</button>
-          <button class="chip" data-quick="plaisir">Plaisir</button>
+          <button class="chip" data-quick="recent">Récentes (2022+)</button>
         </div>
         <a href="#catalogue" class="btn btn-gold hero-cta">Voir les véhicules</a>
       </div>
@@ -552,8 +552,7 @@ requestAnimationFrame(() => place(false));
 window.addEventListener("resize", () => place(false));
 
 /* ---------- Catalogue ---------- */
-const st = { brands: new Set(), box: "", fuel: "", yearMin: 0, kmMax: 130000, max: 80000, sort: "pa", extra: null };
-const EXTRA = { auto: c => c.box === "Automatique", petit: c => c.price < 10000, plaisir: c => c.tags.includes("plaisir") };
+const st = { brands: new Set(), box: "", fuel: "", yearMin: 0, kmMax: 130000, max: 80000, sort: "pa" };
 q("#brandChecks").innerHTML = BRANDS.map(b => `<label><span><input type="checkbox" value="${b}">${b}</span><em>${CARS.filter(c => c.brand === b).length}</em></label>`).join("");
 function renderCat(){
   const list = CARS.filter(c =>
@@ -562,8 +561,7 @@ function renderCat(){
     (!st.fuel || c.fuel === st.fuel) &&
     c.year >= st.yearMin &&
     c.km <= st.kmMax &&
-    c.price <= st.max &&
-    (!st.extra || EXTRA[st.extra](c)));
+    c.price <= st.max);
   list.sort({ pa:(a,b)=>a.price-b.price, pd:(a,b)=>b.price-a.price, km:(a,b)=>a.km-b.km, yr:(a,b)=>b.year-a.year }[st.sort]);
   q("#cCount").textContent = `${list.length} véhicule${list.length > 1 ? "s" : ""}`;
   q("#cGrid").innerHTML = list.length ? list.map(card).join("") : `<div class="empty">Aucun véhicule. <a href="#rdv" style="color:var(--gold)">On vous le trouve.</a></div>`;
@@ -579,22 +577,26 @@ function syncCat(){
   q("#cMaxV").textContent = st.max >= 80000 ? "Illimité" : fmt(st.max) + " €";
   renderCat();
 }
-q("#brandChecks").onchange = e => { e.target.checked ? st.brands.add(e.target.value) : st.brands.delete(e.target.value); st.extra = null; renderCat(); };
+q("#brandChecks").onchange = e => { e.target.checked ? st.brands.add(e.target.value) : st.brands.delete(e.target.value); renderCat(); };
 q("#segBox").onclick = e => { const b = e.target.closest("button"); if (!b) return; st.box = b.dataset.v; syncCat(); };
-q("#cFuel").onchange = e => { st.fuel = e.target.value; st.extra = null; renderCat(); };
+q("#cFuel").onchange = e => { st.fuel = e.target.value; renderCat(); };
 q("#cYear").onchange = e => { st.yearMin = +e.target.value; renderCat(); };
 q("#cKm").oninput = e => { st.kmMax = +e.target.value; syncCat(); };
 q("#cMax").oninput = e => { st.max = +e.target.value; syncCat(); };
 q("#cSort").onchange = e => { st.sort = e.target.value; renderCat(); };
-q("#reset").onclick = () => { Object.assign(st, { box: "", fuel: "", yearMin: 0, kmMax: 130000, max: 80000, extra: null }); st.brands.clear(); syncCat(); };
+q("#reset").onclick = () => { Object.assign(st, { box: "", fuel: "", yearMin: 0, kmMax: 130000, max: 80000 }); st.brands.clear(); syncCat(); };
 q("#finder").onsubmit = e => {
   e.preventDefault();
   st.brands.clear(); if (q("#fBrand").value) st.brands.add(q("#fBrand").value);
-  st.max = Math.min(80000, +q("#fBudget").value); st.extra = null;
+  st.max = Math.min(80000, +q("#fBudget").value);
   syncCat(); location.hash = "catalogue";
 };
 qa("[data-quick]").forEach(b => b.onclick = () => {
-  Object.assign(st, { box: "", max: 80000, extra: b.dataset.quick }); st.brands.clear();
+  const k = b.dataset.quick;
+  Object.assign(st, { box: "", fuel: "", yearMin: 0, kmMax: 130000, max: 80000 }); st.brands.clear();
+  if (k === "auto") st.box = "Automatique";
+  else if (k === "petit") st.max = 10000;
+  else if (k === "recent") st.yearMin = 2022;
   syncCat(); location.hash = "catalogue";
 });
 
