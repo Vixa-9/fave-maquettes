@@ -404,6 +404,9 @@ a.addr:hover{text-decoration:underline}
   .search.open form{max-height:78vh;overflow:auto;border-top:1px solid var(--line)}
 }
 
+/* Marquee des marques : masqué sur mobile (figé si "Réduire animations" iOS actif) */
+@media (max-width:720px){.brands{display:none}}
+
 </style>
 <style>
 /* Lisibilité : plus de contraste, textes plus grands */
