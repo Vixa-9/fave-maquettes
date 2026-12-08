@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="format-detection" content="telephone=no, address=no, date=no, email=no">
 <title>Favé Automobiles · Occasions à Loperhet</title>
-<meta name="claude:search" content="Maquette site garage Fave Automobiles Loperhet. Catalogue occasions, filtres mobiles, carrousel, fiches a onglets, contact. Style clair. Demonstration.">
+<meta name="claude:search" content="Maquette site garage Fave Automobiles Loperhet. Catalogue occasions, filtres, carrousel, fiches a onglets, contact. Style clair. Demonstration.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -932,6 +932,9 @@ render();
   nav.querySelectorAll(".menu a").forEach(a=>a.addEventListener("click",()=>nav.classList.remove("open")));
   document.addEventListener("click",e=>{if(!e.target.closest(".nav"))nav.classList.remove("open")});
 })();
+
+/* Logo : retour en haut sans laisser "#" dans l'URL */
+document.querySelectorAll("a.logo").forEach(a => a.addEventListener("click", e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }));
 
 </script>
 <script>

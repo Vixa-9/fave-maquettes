@@ -25,7 +25,7 @@ html{-webkit-font-smoothing:antialiased;overflow-x:clip}
 body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.5}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
-button,input,select{font:inherit;color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
 button{background:none;border:0;cursor:pointer}
 .wrap{width:min(1280px,100% - 64px);margin-inline:auto}
 .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
@@ -71,7 +71,7 @@ h1,h2,h3{font-family:var(--head);letter-spacing:-.02em;line-height:1.1}
 .finder{background:var(--s1);border:1px solid var(--line);border-radius:4px;padding:20px;display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}
 .sel{display:flex;flex-direction:column;gap:6px}
 .sel select,.sel input{height:48px;background:var(--s2);border:1px solid var(--line);border-radius:4px;padding:0 12px;outline:0;transition:border-color var(--fast)}
-.sel textarea{background:var(--s2);border:1px solid var(--line);border-radius:4px;padding:12px;outline:0;resize:vertical;min-height:110px;line-height:1.5;transition:border-color var(--fast)}
+.sel textarea{background:var(--s2);border:1px solid var(--line);border-radius:4px;padding:12px;outline:0;resize:vertical;min-height:110px;line-height:1.5;color:var(--text);font-family:inherit;font-size:16px;transition:border-color var(--fast)}
 .sel select:focus,.sel input:focus,.sel textarea:focus{border-color:var(--gold)}
 .quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .shot{position:relative;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--s1);min-height:420px}
@@ -278,18 +278,18 @@ h1,h2,h3{font-family:var(--head);letter-spacing:-.02em;line-height:1.1}
     <nav class="nav">
       <a href="#accueil" data-nav="accueil">Accueil</a>
       <a href="#catalogue" data-nav="catalogue">Catalogue</a>
-      <a href="#rdv" data-nav="rdv">Rendez-vous</a>
+      <a href="#rdv" data-nav="rdv">Contact</a>
     </nav>
     <div class="right">
       <a href="tel:0695458368" class="tel">06 95 45 83 68</a>
-      <a href="#rdv" class="btn btn-gold">Prendre RDV</a>
+      <a href="#rdv" class="btn btn-gold">Nous contacter</a>
     </div>
   </div>
 </header>
 <div class="mtabs">
   <a href="#accueil" data-nav="accueil">Accueil</a>
   <a href="#catalogue" data-nav="catalogue">Catalogue</a>
-  <a href="#rdv" data-nav="rdv">RDV</a>
+  <a href="#rdv" data-nav="rdv">Contact</a>
 </div>
 
 <!-- ACCUEIL -->
@@ -408,7 +408,7 @@ h1,h2,h3{font-family:var(--head);letter-spacing:-.02em;line-height:1.1}
   <div class="wrap"><span><b>Favé Automobiles</b> · Loperhet</span><span>© 2026</span></div>
 </footer>
 
-<div class="mbar"><a href="tel:0695458368" class="btn btn-line">Appeler</a><a href="#rdv" class="btn btn-gold">Prendre RDV</a></div>
+<div class="mbar"><a href="tel:0695458368" class="btn btn-line">Appeler</a><a href="#rdv" class="btn btn-gold">Nous contacter</a></div>
 <div class="toast" id="toast"></div>
 
 <script>
