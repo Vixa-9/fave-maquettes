@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>Favé Automobiles · Occasions à Loperhet</title>
-<meta name="claude:search" content="Maquette de site web pour le garage Fave Automobiles a Loperhet (Finistere). Catalogue de voitures d'occasion avec filtres de recherche, carrousel, fiches vehicules detaillees et formulaire de contact. Style clair et chaleureux sur une page. Maquette de demonstration, tout est modifiable.">
+<meta name="claude:search" content="Maquette de site web pour le garage Fave Automobiles a Loperhet (Finistere). Catalogue de voitures d'occasion avec filtres, carrousel swipeable, fiches a onglets et contact. Style clair. Maquette de demonstration, tout modifiable.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -197,6 +197,10 @@ section{position:relative}
 .step:hover::before{color:var(--red)}
 .step h4{font-weight:700;font-size:1.15rem;text-transform:uppercase;font-variation-settings:"wdth" 108;letter-spacing:-.01em;margin-bottom:8px}
 .step p{color:var(--mute);font-size:.93rem}
+
+/* Perf mobile : le voile grain plein écran animé provoque du lag sur téléphone */
+@media (max-width:720px){.grain{display:none!important}}
+@media (prefers-reduced-motion:reduce){.grain{animation:none!important}}
 
 </style>
 <style>
@@ -963,6 +967,9 @@ document.body.prepend(svg);
   document.getElementById("cr-next").onclick = () => { go(cur + 1); auto(); };
   document.getElementById("cr-prev").onclick = () => { go(cur - 1); auto(); };
   dots.forEach(d => d.onclick = () => { go(+d.dataset.i); auto(); });
+  let _sx=0,_sy=0;
+  hero.addEventListener("touchstart",e=>{const t=e.changedTouches[0];_sx=t.clientX;_sy=t.clientY;},{passive:true});
+  hero.addEventListener("touchend",e=>{const t=e.changedTouches[0];const dx=t.clientX-_sx,dy=t.clientY-_sy;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){go(dx<0?cur+1:cur-1);auto();}},{passive:true});
   hero.addEventListener("mouseenter", () => clearInterval(timer));
   hero.addEventListener("mouseleave", auto);
 

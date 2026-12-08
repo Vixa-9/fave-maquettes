@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>Favé Automobiles · Loperhet</title>
-<meta name="claude:search" content="Maquette de site web pour le garage Fave Automobiles a Loperhet (Finistere). Site sombre haut de gamme multi-pages avec accueil, catalogue filtrable, fiche vehicule a onglets et contact. Voitures d'occasion. Maquette de demonstration, tout est modifiable.">
+<meta name="claude:search" content="Maquette de site web pour le garage Fave Automobiles a Loperhet (Finistere). Site sombre multi-pages : accueil, catalogue filtrable, fiche a onglets, contact. Maquette de demonstration, tout modifiable.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Instrument+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap">
@@ -512,6 +512,9 @@ function go(d){
 }
 q("#next").onclick = () => go(1);
 q("#prev").onclick = () => go(-1);
+let _rsx=0,_rsy=0;
+rail.addEventListener("touchstart",e=>{const t=e.changedTouches[0];_rsx=t.clientX;_rsy=t.clientY;},{passive:true});
+rail.addEventListener("touchend",e=>{const t=e.changedTouches[0];const dx=t.clientX-_rsx,dy=t.clientY-_rsy;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))go(dx<0?1:-1);},{passive:true});
 requestAnimationFrame(() => place(false));
 window.addEventListener("resize", () => place(false));
 
