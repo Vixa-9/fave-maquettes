@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no, address=no, date=no, email=no">
 <title>Favé Automobiles · Occasions à Loperhet</title>
-<meta name="claude:search" content="Maquette de site web pour le garage Fave Automobiles a Loperhet (Finistere). Catalogue de voitures d'occasion avec filtres, carrousel swipeable, fiches a onglets et contact. Style clair. Maquette de demonstration, tout modifiable.">
+<meta name="claude:search" content="Maquette site garage Fave Automobiles Loperhet. Catalogue occasions, filtres mobiles repliables, carrousel swipe, fiches a onglets, contact. Style clair. Demonstration, tout modifiable.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -385,6 +386,24 @@ footer .news button{color:var(--paper);font-weight:600}
 .vdesc{color:var(--mute);line-height:1.7;max-width:60ch}
 @media (max-width:560px){.vgrid,.eqlist{grid-template-columns:1fr}}
 
+/* ===== Liens adresse (toute l'adresse cliquable, fin du bug iOS) ===== */
+a.addr{color:inherit;text-decoration:none;display:block}
+a.addr:hover{text-decoration:underline}
+.footaddr{color:inherit;text-decoration:none}
+.footaddr:hover{text-decoration:underline}
+
+/* ===== Recherche repliable + collante sur mobile ===== */
+.search-toggle{display:none}
+@media (max-width:720px){
+  .search{margin-top:0;position:sticky;top:62px;z-index:40;background:var(--paper);border-bottom:1px solid var(--line)}
+  .search .wrap{width:100%;padding:0}
+  .search-toggle{display:flex;align-items:center;gap:10px;width:100%;height:54px;padding:0 20px;background:var(--paper);color:var(--ink);font-weight:700;font-size:1rem;border:0}
+  .search-toggle svg{color:var(--red);flex:0 0 auto}
+  .search-toggle .st-count{margin-left:auto;font-family:var(--mono);font-size:.9rem;color:var(--red);font-style:normal;font-weight:500}
+  .search form{max-height:0;overflow:hidden;transition:max-height .35s ease;border-radius:0;box-shadow:none;border-top:0}
+  .search.open form{max-height:78vh;overflow:auto;border-top:1px solid var(--line)}
+}
+
 </style>
 <style>
 /* Lisibilité : plus de contraste, textes plus grands */
@@ -571,6 +590,7 @@ footer .legal .logo b{font-size:1.2rem;color:var(--paper)}
 
 <div class="search">
   <div class="wrap">
+    <button type="button" class="search-toggle" id="searchToggle" aria-expanded="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span>Filtrer les véhicules</span><i class="st-count" id="stCount"></i></button>
     <form id="quick">
       <div class="field"><label class="eyebrow" for="qBrand">Marque</label>
         <select id="qBrand"><option value="">Toutes</option></select></div>
@@ -652,7 +672,7 @@ footer .legal .logo b{font-size:1.2rem;color:var(--paper)}
     <div class="contact">
       <div class="cbox rv">
         <h3>Favé<br>Automobiles</h3>
-        <p class="addr">532 rue René Goubin<br>29470 Loperhet</p>
+        <a class="addr js-maps" href="#" target="_blank" rel="noopener">532 rue René Goubin<br>29470 Loperhet</a>
         <div class="lines">
           <a href="tel:0695458368">06 95 45 83 68 <span>Appeler</span></a>
           <a class="js-maps" href="#" target="_blank" rel="noopener">Itinéraire <span>Maps</span></a>
@@ -674,7 +694,7 @@ footer .legal .logo b{font-size:1.2rem;color:var(--paper)}
         <a href="tel:0695458368" class="foot-tel">06 95 45 83 68</a>
       </div>
       <div class="foot-info">
-        <div><span class="eyebrow">Adresse</span>532 rue René Goubin<br>29470 Loperhet</div>
+        <div><span class="eyebrow">Adresse</span><a class="js-maps footaddr" href="#" target="_blank" rel="noopener">532 rue René Goubin<br>29470 Loperhet</a></div>
         <div><span class="eyebrow">Horaires</span>Lun à ven, 9h à 18h30<br>Samedi sur rendez-vous</div>
       </div>
     </div>
@@ -850,9 +870,12 @@ $("#marquee").onclick=e=>{const a=e.target.closest("[data-brand]");if(a){state.b
 function qmv(){const v=+$("#qMax").value;$("#qMaxV").textContent=v>=80000?"Illimité":fmt(v)+" €";
   const ym=+$("#qYear").value, km=+$("#qKm").value;
   const n=CARS.filter(c=>(!$("#qBrand").value||c.brand===$("#qBrand").value)&&(!$("#qBox").value||c.box===$("#qBox").value)&&(!$("#qFuel").value||c.fuel===$("#qFuel").value)&&c.year>=ym&&c.km<=km&&c.price<=v).length;
-  $("#qBtn").textContent=`Voir ${n} véhicule${n>1?"s":""}`;}
-["#qBrand","#qBox","#qFuel","#qYear","#qKm","#qMax"].forEach(s=>$(s).addEventListener("input",qmv));qmv();
-$("#quick").onsubmit=e=>{e.preventDefault();Object.assign(state,{brand:$("#qBrand").value,box:$("#qBox").value,fuel:$("#qFuel").value,yearMin:+$("#qYear").value,kmMax:+$("#qKm").value,max:+$("#qMax").value});setChip("all");$("#stock").scrollIntoView({behavior:"smooth"});};
+  $("#qBtn").textContent=`Voir ${n} véhicule${n>1?"s":""}`;
+  const _stc=$("#stCount");if(_stc)_stc.textContent=n;}
+function applyQuick(){qmv();Object.assign(state,{brand:$("#qBrand").value,box:$("#qBox").value,fuel:$("#qFuel").value,yearMin:+$("#qYear").value,kmMax:+$("#qKm").value,max:+$("#qMax").value});state.chip="all";document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c.dataset.k==="all"));render();}
+["#qBrand","#qBox","#qFuel","#qYear","#qKm","#qMax"].forEach(s=>$(s).addEventListener("input",applyQuick));qmv();
+$("#quick").onsubmit=e=>{e.preventDefault();applyQuick();document.querySelector(".search").classList.remove("open");$("#searchToggle").setAttribute("aria-expanded","false");$("#stock").scrollIntoView({behavior:"smooth"});};
+(function(){const sb=$("#searchToggle"),sc=document.querySelector(".search");if(!sb||!sc)return;sb.addEventListener("click",()=>{const o=sc.classList.toggle("open");sb.setAttribute("aria-expanded",o);});})();
 
 /* Fiche véhicule (panneau latéral) */
 function openCar(id){
